@@ -1,0 +1,56 @@
+==================================================================
+ DATA SANITIZATION CERTIFICATE
+==================================================================
+Certificate ID : SC-20261204-130052-069349
+Issued         : 2026-12-04T13:00:52
+Operator       : Vallabh & Apoorv
+Host           : Hoe_OS (Windows-11-10.0.26200-SP0)
+RESULT         : PASS (Clear-level, best-effort)
+
+DEVICE
+  Path / Type  : \\.\PhysicalDrive1  /  USB flash drive / storage
+  Model        : USB SanDisk 3.2Gen1
+  Serial       : 090138b137aae581ff66
+  Capacity     : 57.3 GB
+
+METHOD
+  Zero-fill overwrite (fallback)  (Clear only - not Purge)
+  Region       : 1.0 GB (PARTIAL - demo)
+  Duration     : 18.69 s
+
+VERIFICATION
+  Pre-wipe sample       : 64.0 MB read, 13,540,385 non-zero bytes
+  Post-wipe read-back   : 1.0 GB read, 0 non-zero bytes
+  Region SHA-256 (after): 49bc20df15e412a64472421e13fe86ff1c5165e18b2afccf160d4dc19fe68a14
+
+DRIVE STATE AFTER SANITIZATION
+  Volume        : F: (exFAT, label SANITIZED)
+  Contents      : empty (+ this certificate)
+  Brand-new state: NO - see warnings
+  Note          : A fresh filesystem was created AFTER verification so the drive opens like a new device and can hold this certificate; its metadata overwrote a few wiped sectors.
+
+ISSUES / WARNINGS
+  No errors recorded.
+  [WARN]  PARTIAL: only the first 1.0 GB of 57.3 GB were overwritten (demo).
+  [WARN]  Overwrite on flash/SSD/virtual media is NOT Purge-level (NIST SP 800-88); wear-levelled hidden blocks cannot be reached.
+  [WARN]  ATA/NVMe secure-erase and cryptographic erase were not available/executed.
+  [WARN]  Read-back passes through the OS and may be cached.
+  [WARN]  New volume is not empty: Could not read the new volume: [WinError 1005] The volume does not contain a recognized file system.
+Please make sure that all required file system drivers are loaded and that the volume is not corrupted: 'F:\\'
+
+ACTION LOG (hash-chained)
+   1. 2026-12-04T13:00:11  Start                  INFO  Job started for \\.\PhysicalDrive1 model=USB SanDisk 3.2Gen1 serial=090138b137aae581ff66 size=61524148224 region=1073741824 bytes
+   2. 2026-12-04T13:00:14  Safety re-check        OK    Disk identity unchanged; system protection rules still pass
+   3. 2026-12-04T13:00:14  Pre-wipe sample        OK    Read first 64.0 MB: 13,540,385 non-zero bytes present
+   4. 2026-12-04T13:00:20  Partition removal      OK    diskpart clean succeeded (partition table removed)
+   5. 2026-12-04T13:00:38  Overwrite              OK    1.0 GB zero-filled in 18.7s (54.8 MB/s)
+   6. 2026-12-04T13:00:48  Post-wipe read-back    OK    1,073,741,824 bytes checked, all zero
+   7. 2026-12-04T13:00:52  Volume setup           OK    New exFAT volume created as F:
+   8. 2026-12-04T13:00:52  Brand-new state check  WARN  Could not read the new volume: [WinError 1005] The volume does not contain a recognized file system.
+Please make sure that all required file system drivers are loaded and that the volume is not corrupted: 'F:\\'
+   9. 2026-12-04T13:00:52  Certificate            INFO  Issuing certificate SC-20261204-130052-069349
+
+INTEGRITY
+  SHA-256 of SANITIZATION_CERTIFICATE.json : 99a0b62efdbc417165d07907209a077301d6f59ffe72ed0b6d0f9a3a31179bcd
+  Event chain head                         : f2d7c02b07ef0baf0a453fae477d120a5de9e473bfccbea3e67c26a197ab3f70
+==================================================================

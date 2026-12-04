@@ -1,0 +1,21 @@
+main.py
+ ├─ bootstrap.run_checks()                      (startup checks)
+ └─ gui.App
+     ├─ scan()
+     │   └─ identification.scan_drives()
+     │       ├─ drive_detection.detect_raw_disks()
+     │       │   └─ utils.run_ps()
+     │       └─ identify() → classify()
+     ├─ on_select()
+     │   ├─ method_checker.methods_for() / job_feasibility()
+     │   └─ safety.safety_check()
+     └─ start_job()  ──►  job.Job.run()
+                           ├─ safety.validate_device_path / safety_check / same_identity   (re-check)
+                           ├─ verification.readback()          (sample BEFORE)
+                           ├─ engine.diskpart_clean()
+                           ├─ engine.write_zeros()
+                           ├─ verification.readback()          (check AFTER)
+                           ├─ volume_setup.create_volume()
+                           ├─ fresh_state.inspect_volume()
+                           ├─ event_log.EventLog               (every action is chained)
+                           └─ certificate.build → finalize → save_bundle

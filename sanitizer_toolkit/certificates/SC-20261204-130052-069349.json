@@ -1,0 +1,135 @@
+{
+  "certificate_id": "SC-20261204-130052-069349",
+  "device": {
+    "bus": "USB",
+    "drive_letters_before": [
+      "F"
+    ],
+    "model": "USB SanDisk 3.2Gen1",
+    "path": "\\\\.\\PhysicalDrive1",
+    "serial": "090138b137aae581ff66",
+    "size_bytes": 61524148224,
+    "type": "USB flash drive / storage"
+  },
+  "drive_state_after": {
+    "drive_letter": "F:",
+    "entries_before_certificate": [],
+    "factory_fresh": false,
+    "filesystem": "exFAT",
+    "label": "SANITIZED",
+    "note": "A fresh filesystem was created AFTER verification so the drive opens like a new device and can hold this certificate; its metadata overwrote a few wiped sectors.",
+    "unexpected_entries": []
+  },
+  "errors": [],
+  "event_chain_head": "f2d7c02b07ef0baf0a453fae477d120a5de9e473bfccbea3e67c26a197ab3f70",
+  "events": [
+    {
+      "detail": "Job started for \\\\.\\PhysicalDrive1 model=USB SanDisk 3.2Gen1 serial=090138b137aae581ff66 size=61524148224 region=1073741824 bytes",
+      "hash": "f1d1ccb01b335e80703db6b009c4437d07f39db1e4afb0baa76237a3b0f4c23d",
+      "status": "INFO",
+      "step": "Start",
+      "time": "2026-12-04T13:00:11"
+    },
+    {
+      "detail": "Disk identity unchanged; system protection rules still pass",
+      "hash": "b6162dfc005aef0171a288fed6c87400c2d61d5e8477c7e20848e589f9256725",
+      "status": "OK",
+      "step": "Safety re-check",
+      "time": "2026-12-04T13:00:14"
+    },
+    {
+      "detail": "Read first 64.0 MB: 13,540,385 non-zero bytes present",
+      "hash": "1f51992a60d73947f80eeca0527b7cdb141c87c828dac425da8d5ec8bb9c06bf",
+      "status": "OK",
+      "step": "Pre-wipe sample",
+      "time": "2026-12-04T13:00:14"
+    },
+    {
+      "detail": "diskpart clean succeeded (partition table removed)",
+      "hash": "b458b5392309359dabf439e7eec9845407647ba61fdd1c43fd1043bbe7f121a8",
+      "status": "OK",
+      "step": "Partition removal",
+      "time": "2026-12-04T13:00:20"
+    },
+    {
+      "detail": "1.0 GB zero-filled in 18.7s (54.8 MB/s)",
+      "hash": "56bae286dfaeaa9e4af233d7acf029e75d6a6cbb8b1bc85052fed3cd99b875ae",
+      "status": "OK",
+      "step": "Overwrite",
+      "time": "2026-12-04T13:00:38"
+    },
+    {
+      "detail": "1,073,741,824 bytes checked, all zero",
+      "hash": "77f31af0ac84186912bc3c00283120978cc275181ae11359f9edcd3f7b8866a3",
+      "status": "OK",
+      "step": "Post-wipe read-back",
+      "time": "2026-12-04T13:00:48"
+    },
+    {
+      "detail": "New exFAT volume created as F:",
+      "hash": "8367229e47ba65d5a22e545dbb0bd40893ff687448f9734ad78d68fe2f0f9daf",
+      "status": "OK",
+      "step": "Volume setup",
+      "time": "2026-12-04T13:00:52"
+    },
+    {
+      "detail": "Could not read the new volume: [WinError 1005] The volume does not contain a recognized file system.\r\nPlease make sure that all required file system drivers are loaded and that the volume is not corrupted: 'F:\\\\'",
+      "hash": "ffef2057335116ffc868cd37a6d18e2c502ab098a1b0c1a735a2938b41eb4be4",
+      "status": "WARN",
+      "step": "Brand-new state check",
+      "time": "2026-12-04T13:00:52"
+    },
+    {
+      "detail": "Issuing certificate SC-20261204-130052-069349",
+      "hash": "f2d7c02b07ef0baf0a453fae477d120a5de9e473bfccbea3e67c26a197ab3f70",
+      "status": "INFO",
+      "step": "Certificate",
+      "time": "2026-12-04T13:00:52"
+    }
+  ],
+  "host": {
+    "name": "Hoe_OS",
+    "os": "Windows-11-10.0.26200-SP0"
+  },
+  "integrity_note": "SHA-256 of this JSON file is stored in the .sha256 file and printed in the .txt copy.",
+  "issued_at": "2026-12-04T13:00:52",
+  "method": {
+    "duration_seconds": 18.69,
+    "full_device": false,
+    "name": "Zero-fill overwrite (fallback)",
+    "nist_level": "Clear only - not Purge",
+    "region_bytes": 1073741824
+  },
+  "operator": "Vallabh & Apoorv",
+  "recovery_tool_test": "not performed by this tool in this run",
+  "references": [
+    "NIST SP 800-88 Rev. 2",
+    "IEEE 2883"
+  ],
+  "result": "PASS (Clear-level, best-effort)",
+  "tool": "Secure Data Sanitization Tool MVP 1.0 (modular)",
+  "verification": {
+    "after": {
+      "all_zero": true,
+      "bytes_checked": 1073741824,
+      "first_32_bytes_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "nonzero_bytes": 0,
+      "region_sha256": "49bc20df15e412a64472421e13fe86ff1c5165e18b2afccf160d4dc19fe68a14"
+    },
+    "before": {
+      "all_zero": false,
+      "bytes_checked": 67108864,
+      "first_32_bytes_hex": "eb76904558464154202020000000000000000000000000000000000000000000",
+      "nonzero_bytes": 13540385,
+      "region_sha256": "2bb15bca28dc1ccbc850f44d1272d796c8381a66b4a2d334a5808c95c6c79cd8"
+    },
+    "before_note": "Sample of up to the first 64 MB read BEFORE the wipe"
+  },
+  "warnings": [
+    "PARTIAL: only the first 1.0 GB of 57.3 GB were overwritten (demo).",
+    "Overwrite on flash/SSD/virtual media is NOT Purge-level (NIST SP 800-88); wear-levelled hidden blocks cannot be reached.",
+    "ATA/NVMe secure-erase and cryptographic erase were not available/executed.",
+    "Read-back passes through the OS and may be cached.",
+    "New volume is not empty: Could not read the new volume: [WinError 1005] The volume does not contain a recognized file system.\r\nPlease make sure that all required file system drivers are loaded and that the volume is not corrupted: 'F:\\\\'"
+  ]
+}

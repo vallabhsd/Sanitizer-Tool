@@ -1,0 +1,11 @@
+2026-12-04 13:00:11,457 [INFO] Start | INFO | Job started for \\.\PhysicalDrive1 model=USB SanDisk 3.2Gen1 serial=090138b137aae581ff66 size=61524148224 region=1073741824 bytes
+2026-12-04 13:00:14,273 [INFO] Safety re-check | OK | Disk identity unchanged; system protection rules still pass
+2026-12-04 13:00:14,915 [INFO] Pre-wipe sample | OK | Read first 64.0 MB: 13,540,385 non-zero bytes present
+2026-12-04 13:00:20,301 [INFO] Partition removal | OK | diskpart clean succeeded (partition table removed)
+2026-12-04 13:00:38,995 [INFO] Overwrite | OK | 1.0 GB zero-filled in 18.7s (54.8 MB/s)
+2026-12-04 13:00:48,092 [INFO] Post-wipe read-back | OK | 1,073,741,824 bytes checked, all zero
+2026-12-04 13:00:52,037 [INFO] Volume setup | OK | New exFAT volume created as F:
+2026-12-04 13:00:52,056 [INFO] Brand-new state check | WARN | Could not read the new volume: [WinError 1005] The volume does not contain a recognized file system.
+Please make sure that all required file system drivers are loaded and that the volume is not corrupted: 'F:\\'
+2026-12-04 13:00:52,057 [INFO] Certificate | INFO | Issuing certificate SC-20261204-130052-069349
+2026-12-04 13:00:52,157 [INFO] Job finished: PASS (Clear-level, best-effort)

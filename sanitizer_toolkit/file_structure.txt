@@ -1,0 +1,58 @@
+sanitizer_toolkit/
+│
+├── main.py                      THE file you run. Connects everything.
+│   ├── ensure_admin()           relaunches itself with Administrator permission (UAC)
+│   ├── run_tests()              `py main.py --test`
+│   ├── list_drives()            `py main.py --list` (read-only)
+│   └── main()                   elevate → startup checks → open window
+│
+├── requirements.txt             Extra packages to auto-install (currently none needed)
+├── README.md                    Overview, how to run, protection rules, honest status table
+├── INSTRUCTIONS.md              5-minute demo script + troubleshooting + evidence checklist
+├── .gitignore                   Keeps logs/certificates out of Git
+│
+├── sanitizer/                   THE PACKAGE: one module per job
+│   │
+│   ├── __init__.py              Module map (docstring only)
+│   │
+│   │   ── foundation ──
+│   ├── config.py                All constants in one place
+│   │   ├── APP, VERSION, AUTHORS
+│   │   ├── paths: CERT_DIR, LOG_DIR
+│   │   ├── CHUNK (4 MB), PRE_SAMPLE_BYTES (64 MB)
+│   │   ├── VOLUME_LABEL, FILESYSTEM (exFAT)
+│   │   ├── ALLOWED_BUS_TYPES (usb, virtual), ALLOWED_SYSTEM_ENTRIES
+│   │   └── STEPS + STEP_* numbers (the 9 flowchart boxes)
+│   ├── bootstrap.py             Startup checks
+│   │   ├── run_checks()         Python, Windows, tkinter, PowerShell, diskpart
+│   │   ├── parse_requirements() / missing_requirements()
+│   │   └── pip_install()        installs anything missing from requirements.txt
+│   ├── utils.py                 human(), sha256_bytes(), sha256_file(), run_ps(), is_admin()
+│   ├── logger.py                get_logger() → logs/sanitizer.log
+│   │
+│   │   ── workflow steps (in order of use) ──
+│   ├── drive_detection.py       STEP 2  detect_raw_disks()  asks Windows (PowerShell) for all disks
+│   ├── identification.py        STEP 3  classify(), identify(), scan_drives()  → USB/NVMe/SATA/HDD/virtual
+│   ├── method_checker.py        STEP 4  methods_for(), job_feasibility()  → AVAILABLE/PLANNED/NOT SUPPORTED
+│   ├── safety.py                STEP 5  safety_check(), same_identity(), validate_device_path()
+│   ├── engine.py                STEP 7  diskpart_clean(), write_zeros()  ← the ONLY destructive module
+│   ├── verification.py          STEP 8  readback()  → non-zero byte count + SHA-256 of region
+│   ├── volume_setup.py          STEP 9a create_volume()  → new exFAT partition + drive letter
+│   ├── fresh_state.py           STEP 9b inspect_volume()  → "only system entries, no user data?"
+│   ├── event_log.py             EventLog + chain_is_intact()  → hash-chained action log
+│   ├── certificate.py           STEP 9c build / finalize / render_text / save_bundle / verify_certificate
+│   │
+│   │   ── orchestration and window ──
+│   ├── job.py                   Job.run(): runs steps 5→9 in order, handles errors, no window code
+│   └── gui.py                   The window: FlowChart + App (region choice, drive table, methods,
+│                                confirm popup, progress, log, certificate verify button)
+│
+├── tests/
+│   └── test_modules.py          32 automated tests using fake disks (temp files)
+│
+├── docs/
+│   ├── WORKFLOW.md              Flowchart, module-to-step map, data design
+│   └── TEST_CASES.md            Test tables with blank "Actual" columns for YOUR real results
+│
+├── certificates/                Local copy of every certificate (created at run time)
+└── logs/                        sanitizer.log (created at run time)

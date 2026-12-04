@@ -1,0 +1,11 @@
+Window flowchart step        Module(s)                         Purpose
+───────────────────────────────────────────────────────────────────────────────
+1 Select storage space   →   gui.py                            256 MB / 1 GB / custom / full
+2 Detect drives          →   drive_detection.py                list every disk
+3 Identify drive         →   identification.py                 what type is it?
+4 Check methods          →   method_checker.py                 what can be done?
+5 Safety validation      →   safety.py                         protect the PC
+6 User confirmation      →   gui.py                            type ERASE
+7 Sanitize               →   engine.py (via job.py)            clean + zero-fill
+8 Verify (read-back)     →   verification.py                   all zero?
+9 Certificate saved      →   volume_setup.py → fresh_state.py → certificate.py
